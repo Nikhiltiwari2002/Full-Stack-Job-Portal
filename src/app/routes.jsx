@@ -1,14 +1,9 @@
 
 import { Routes, Route } from 'react-router-dom'
 import PublicLayout from '../shared/layouts/PublicLayout'
+import HomePage from '../features/home/pages/HomePage'
+import BrowseJobsPage from '../features/jobs/pages/BrowseJobsPage'
 
-function Home() {
-  return <h1>Job Portal Home Page</h1>
-}
-
-function BrowseJobs() {
-  return <h1>Browse Jobs Page</h1>
-}
 
 function JobDetails() {
   return <h1>Job Details Page</h1>
@@ -37,16 +32,14 @@ function RegisterRecruiter() {
 function AppRoutes() {
   return (
     <Routes>
-      {/* Public Pages */}
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/jobs" element={<BrowseJobs />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/jobs" element={<BrowseJobsPage />} />
         <Route path="/jobs/:jobId" element={<JobDetails />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Route>
 
-      {/* Authentication Pages */}
       <Route path="/login" element={<Login />} />
       <Route
         path="/register/candidate"
