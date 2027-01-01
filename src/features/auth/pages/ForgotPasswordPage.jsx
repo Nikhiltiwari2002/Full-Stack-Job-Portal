@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Mail, CheckCircle } from "lucide-react";
 
 function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const navigate = useNavigate();
 
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -15,9 +16,14 @@ function ForgotPasswordPage() {
       return;
     }
 
-    setMessage(
-      "If an account exists with this email, password reset instructions will be sent.",
-    );
+    navigate("/verify-otp", {
+      state: { email },
+    });
+  }
+
+  function handleEmailChange(event) {
+    setEmail(event.target.value);
+    setIsSubmitted(false);
   }
 
   return (
@@ -52,10 +58,7 @@ function ForgotPasswordPage() {
               type="email"
               placeholder="Enter your registered email"
               value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                setMessage("");
-              }}
+              onChange={handleEmailChange}
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
             />
@@ -69,17 +72,23 @@ function ForgotPasswordPage() {
 
           <button
             type="submit"
-            disabled={!isEmailValid}
+            disabled={!isEmailValid || isSubmitted}
             className="w-full rounded-lg bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
-            Send Reset Link
+            {isSubmitted ? "Reset Link Requested" : "Send Reset Link"}
           </button>
         </form>
 
-        {message && (
-          <div className="mt-5 flex items-start gap-3 rounded-lg bg-green-50 p-4 text-sm text-green-700">
+        {isSubmitted && (
+          <div
+            role="status"
+            className="mt-5 flex items-start gap-3 rounded-lg bg-green-50 p-4 text-sm text-green-700"
+          >
             <CheckCircle size={20} className="shrink-0" />
-            <p>{message}</p>
+            <p>
+              If an account exists with this email, password reset instructions
+              will be sent.
+            </p>
           </div>
         )}
 
