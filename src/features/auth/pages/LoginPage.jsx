@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Briefcase } from "lucide-react";
+import { useAuth } from "../../../context/AuthContext";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const { isAuthenticated, login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,6 +20,12 @@ function LoginPage() {
     if (!isEmailValid || !password.trim()) {
       return;
     }
+
+    login({
+      fullName: "Nikhil Tiwari",
+      email,
+      role: "CANDIDATE",
+    });
 
     navigate("/");
   }
@@ -34,6 +42,15 @@ function LoginPage() {
 
           <p className="mt-2 text-sm text-slate-500">
             Sign in to access your JobPortal account.
+          </p>
+
+          <p className="mt-3 text-sm font-medium text-slate-600">
+            Authentication Status:{" "}
+            <span
+              className={isAuthenticated ? "text-green-600" : "text-red-600"}
+            >
+              {isAuthenticated ? "Logged In" : "Logged Out"}
+            </span>
           </p>
         </div>
 

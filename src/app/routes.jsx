@@ -10,7 +10,11 @@ import RegisterSelectionPage from "../features/auth/pages/RegisterSelectionPage"
 import CandidateRegisterPage from "../features/auth/pages/CandidateRegisterPage";
 import RecruiterRegisterPage from "../features/auth/pages/RecruiterRegisterPage";
 import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
+import VerifyOtpPage from "../features/auth/pages/VerifyOtpPage";
 import ResetPasswordPage from "../features/auth/pages/ResetPasswordPage";
+
+import ProtectedRoute from "../shared/components/ProtectedRoute";
+import CandidateDashboardPage from "../features/candidates/pages/CandidateDashboardPage";
 
 function JobDetails() {
   return <h1>Job Details Page</h1>;
@@ -43,6 +47,14 @@ function AppRoutes() {
 
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/verify-otp" element={<VerifyOtpPage />} />
+
+      <Route element={<ProtectedRoute allowedRoles={["CANDIDATE"]} />}>
+        <Route
+          path="/candidate/dashboard"
+          element={<CandidateDashboardPage />}
+        />
+      </Route>
     </Routes>
   );
 }

@@ -1,10 +1,21 @@
 import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { ChevronDown, UserCircle, LogOut } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
   const [showRegister, setShowRegister] = useState(false);
 
+  const navigate = useNavigate();
+  const { user, isAuthenticated, logout } = useAuth();
+
+  const userInitials =
+    user?.fullName
+      ?.trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((name) => name.charAt(0).toUpperCase())
+      .join("") || "U";
   const linkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
       isActive ? "text-blue-600" : "text-slate-600 hover:text-blue-600"
@@ -16,6 +27,12 @@ function Navbar() {
 
   function closeRegister() {
     setShowRegister(false);
+  }
+
+  function handleLogout() {
+    logout();
+    closeRegister();
+    navigate("/login");
   }
 
   return (
@@ -48,45 +65,67 @@ function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Link
-            to="/login"
-            onClick={closeRegister}
-            className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
-          >
-            Login
-          </Link>
+          {!isAuthenticated ? (
+            <>
+              <Link
+                to="/login"
+                onClick={closeRegister}
+                className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
+              >
+                Login
+              </Link>
 
-          <div className="relative">
-            <button
-              type="button"
-              onClick={toggleRegister}
-              aria-expanded={showRegister}
-              className="flex items-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
-              Register
-              <ChevronDown size={16} />
-            </button>
-
-            {showRegister && (
-              <div className="absolute right-0 mt-3 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-                <Link
-                  to="/register/candidate"
-                  onClick={closeRegister}
-                  className="block rounded-lg px-4 py-3 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={toggleRegister}
+                  aria-expanded={showRegister}
+                  className="flex items-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
                 >
-                  Candidate Registration
-                </Link>
+                  Register
+                  <ChevronDown size={16} />
+                </button>
 
-                <Link
-                  to="/register/recruiter"
-                  onClick={closeRegister}
-                  className="block rounded-lg px-4 py-3 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
-                >
-                  Recruiter Registration
-                </Link>
+                {showRegister && (
+                  <div className="absolute right-0 mt-3 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                    <Link
+                      to="/register/candidate"
+                      onClick={closeRegister}
+                      className="block rounded-lg px-4 py-3 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                    >
+                      Candidate Registration
+                    </Link>
+
+                    <Link
+                      to="/register/recruiter"
+                      onClick={closeRegister}
+                      className="block rounded-lg px-4 py-3 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                    >
+                      Recruiter Registration
+                    </Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            </>
+          ) : (
+            <>
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700"
+                title={user?.email}
+              >
+                {userInitials}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-100"
+              >
+                <LogOut size={16} />
+                Logout
+              </button>
+            </>
+          )}
         </div>
       </nav>
     </header>
