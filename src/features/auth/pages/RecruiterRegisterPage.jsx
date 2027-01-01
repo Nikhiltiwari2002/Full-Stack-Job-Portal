@@ -21,8 +21,10 @@ function RecruiterRegisterPage() {
   const isPhoneValid = /^[6-9]\d{9}$/.test(phone);
 
   const isWebsiteValid =
-    !companyWebsite ||
-    /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?(\/.*)?$/i.test(companyWebsite);
+    !companyWebsite.trim() ||
+    /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?(\/.*)?$/i.test(
+      companyWebsite.trim(),
+    );
 
   const isPasswordStrong =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/.test(
@@ -32,20 +34,36 @@ function RecruiterRegisterPage() {
   const passwordsDoNotMatch =
     confirmPassword.length > 0 && password !== confirmPassword;
 
+  const passwordStrength = [
+    password.length >= 8,
+    /[A-Z]/.test(password),
+    /[a-z]/.test(password),
+    /\d/.test(password),
+    /[@$!%*?&#]/.test(password),
+  ].filter(Boolean).length;
+
+  const strengthLabel =
+    passwordStrength <= 2
+      ? "Weak"
+      : passwordStrength <= 4
+        ? "Medium"
+        : "Strong";
+
+  const isFormValid =
+    fullName.trim() &&
+    isEmailValid &&
+    isPhoneValid &&
+    companyName.trim() &&
+    designation.trim() &&
+    isWebsiteValid &&
+    isPasswordStrong &&
+    confirmPassword.length > 0 &&
+    !passwordsDoNotMatch;
+
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (
-      !fullName.trim() ||
-      !isEmailValid ||
-      !isPhoneValid ||
-      !companyName.trim() ||
-      !designation.trim() ||
-      !isWebsiteValid ||
-      !isPasswordStrong ||
-      passwordsDoNotMatch ||
-      !confirmPassword
-    ) {
+    if (!isFormValid) {
       return;
     }
 
@@ -93,7 +111,7 @@ function RecruiterRegisterPage() {
                 value={fullName}
                 onChange={(event) => setFullName(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
               />
             </div>
 
@@ -112,7 +130,7 @@ function RecruiterRegisterPage() {
                 value={designation}
                 onChange={(event) => setDesignation(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
               />
             </div>
           </div>
@@ -132,7 +150,7 @@ function RecruiterRegisterPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
             />
 
             {email.length > 0 && !isEmailValid && (
@@ -161,7 +179,7 @@ function RecruiterRegisterPage() {
                 setPhone(event.target.value.replace(/\D/g, ""))
               }
               required
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
             />
 
             {phone.length > 0 && !isPhoneValid && (
@@ -193,7 +211,7 @@ function RecruiterRegisterPage() {
               value={companyName}
               onChange={(event) => setCompanyName(event.target.value)}
               required
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
             />
           </div>
 
@@ -214,7 +232,7 @@ function RecruiterRegisterPage() {
               placeholder="https://www.example.com"
               value={companyWebsite}
               onChange={(event) => setCompanyWebsite(event.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
             />
 
             {!isWebsiteValid && (
@@ -244,18 +262,44 @@ function RecruiterRegisterPage() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
               />
 
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword((previous) => !previous)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-violet-600"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
+
+            {password.length > 0 && (
+              <div className="mt-3">
+                <div className="mb-2 flex justify-between">
+                  <span className="text-xs text-slate-500">
+                    Password Strength
+                  </span>
+
+                  <span className="text-xs font-semibold text-violet-600">
+                    {strengthLabel}
+                  </span>
+                </div>
+
+                <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      passwordStrength <= 2
+                        ? "w-1/3 bg-red-500"
+                        : passwordStrength <= 4
+                          ? "w-2/3 bg-yellow-500"
+                          : "w-full bg-green-500"
+                    }`}
+                  />
+                </div>
+              </div>
+            )}
 
             {password.length > 0 && !isPasswordStrong && (
               <p className="mt-2 text-sm text-red-600">
@@ -281,12 +325,12 @@ function RecruiterRegisterPage() {
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
               />
 
               <button
                 type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                onClick={() => setShowConfirmPassword((previous) => !previous)}
                 aria-label={
                   showConfirmPassword ? "Hide password" : "Show password"
                 }
@@ -305,17 +349,7 @@ function RecruiterRegisterPage() {
 
           <button
             type="submit"
-            disabled={
-              !fullName.trim() ||
-              !isEmailValid ||
-              !isPhoneValid ||
-              !companyName.trim() ||
-              !designation.trim() ||
-              !isWebsiteValid ||
-              !isPasswordStrong ||
-              !confirmPassword ||
-              passwordsDoNotMatch
-            }
+            disabled={!isFormValid}
             className="w-full rounded-lg bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
             Create Recruiter Account
@@ -331,6 +365,15 @@ function RecruiterRegisterPage() {
             Sign In
           </Link>
         </p>
+
+        <div className="mt-4 text-center">
+          <Link
+            to="/register"
+            className="text-sm font-medium text-slate-500 hover:text-violet-600"
+          >
+            Choose a different account type
+          </Link>
+        </div>
       </div>
     </section>
   );
