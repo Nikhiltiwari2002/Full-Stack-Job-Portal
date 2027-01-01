@@ -1,11 +1,11 @@
-import HeroSection from '../components/HeroSection'
+import HeroSection from "../components/HeroSection";
 
 function HomePage() {
   return (
-    <div>
+    <main>
       <HeroSection />
-    </div>
-  )
+    </main>
+  );
 }
 
-export default HomePage
+export default HomePage;

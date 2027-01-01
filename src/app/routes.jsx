@@ -1,32 +1,27 @@
+import { Routes, Route } from "react-router-dom";
 
-import { Routes, Route } from 'react-router-dom'
-import PublicLayout from '../shared/layouts/PublicLayout'
-import HomePage from '../features/home/pages/HomePage'
-import BrowseJobsPage from '../features/jobs/pages/BrowseJobsPage'
+import PublicLayout from "../shared/layouts/PublicLayout";
 
+import HomePage from "../features/home/pages/HomePage";
+import BrowseJobsPage from "../features/jobs/pages/BrowseJobsPage";
+
+import LoginPage from "../features/auth/pages/LoginPage";
+import RegisterSelectionPage from "../features/auth/pages/RegisterSelectionPage";
+import CandidateRegisterPage from "../features/auth/pages/CandidateRegisterPage";
+import RecruiterRegisterPage from "../features/auth/pages/RecruiterRegisterPage";
+import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
+import ResetPasswordPage from "../features/auth/pages/ResetPasswordPage";
 
 function JobDetails() {
-  return <h1>Job Details Page</h1>
+  return <h1>Job Details Page</h1>;
 }
 
 function About() {
-  return <h1>About Us Page</h1>
+  return <h1>About Us Page</h1>;
 }
 
 function Contact() {
-  return <h1>Contact Us Page</h1>
-}
-
-function Login() {
-  return <h1>Login Page</h1>
-}
-
-function RegisterCandidate() {
-  return <h1>Candidate Registration Page</h1>
-}
-
-function RegisterRecruiter() {
-  return <h1>Recruiter Registration Page</h1>
+  return <h1>Contact Us Page</h1>;
 }
 
 function AppRoutes() {
@@ -40,17 +35,16 @@ function AppRoutes() {
         <Route path="/contact" element={<Contact />} />
       </Route>
 
-      <Route path="/login" element={<Login />} />
-      <Route
-        path="/register/candidate"
-        element={<RegisterCandidate />}
-      />
-      <Route
-        path="/register/recruiter"
-        element={<RegisterRecruiter />}
-      />
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route path="/register" element={<RegisterSelectionPage />} />
+      <Route path="/register/candidate" element={<CandidateRegisterPage />} />
+      <Route path="/register/recruiter" element={<RecruiterRegisterPage />} />
+
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
     </Routes>
-  )
+  );
 }
 
-export default AppRoutes
+export default AppRoutes;
